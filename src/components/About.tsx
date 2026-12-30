@@ -1,28 +1,27 @@
-import { MapPin, ArrowUpRight, Code, Cpu, Layers, GraduationCap } from 'lucide-react';
+import { MapPin, ArrowUpRight, Code, Cpu, Layers, ShieldCheck } from 'lucide-react';
 import { site } from '../data/site';
 
 const highlights = [
   {
-    icon: Code,
-    title: 'Backend & API Engineering',
-    desc: 'Python with FastAPI and Flask, normalized PostgreSQL databases, JWT auth and background jobs with Celery.',
+    icon: Cpu,
+    title: 'Practical AI Engineering',
+    desc: 'Multi-stage agents, Remote MCP servers, pgvector RAG, provider-agnostic LLM routing, and browser-local WebCodecs AI.',
   },
   {
-    icon: Cpu,
-    title: 'AI Systems & Agents',
-    desc: 'Custom MCP servers, LLM integrations, tool-calling agents and semantic search with pgvector.',
+    icon: Code,
+    title: 'Production Backends & APIs',
+    desc: 'Python/FastAPI and TypeScript/Next.js services with PostgreSQL, Drizzle/Prisma, Stripe escrow, and automated tests.',
   },
   {
     icon: Layers,
-    title: 'Full-Stack Delivery',
-    desc: 'React and TypeScript interfaces, an interactive canvas editor, and responsive mobile-first layouts.',
+    title: 'End-to-End Ownership',
+    desc: 'From database schema and security headers to polished UI and live deployment — one engineer across the full stack.',
   },
 ];
 
 export default function About() {
   return (
     <section id="about" className="relative py-24 overflow-hidden">
-      {/* Subtle background glow */}
       <div
         aria-hidden
         className="pointer-events-none absolute -left-20 top-1/2 -translate-y-1/2 h-[450px] w-[450px] rounded-full bg-accent/10 blur-[130px]"
@@ -34,18 +33,17 @@ export default function About() {
           {/* ── Left Column ── */}
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-light">
-              About Me
+              Engineering Approach
             </p>
             <h2 className="text-4xl font-black leading-tight sm:text-5xl">
-              Who is <span className="text-gradient">{site.name.split(' ')[0]}</span>?
+              Built for <span className="text-gradient">Production</span>
             </h2>
 
-            {/* Philosophy Quote */}
             <blockquote className="mt-8 rounded-2xl border border-accent/25 bg-accent-muted/80 p-6 shadow-sm transition-all hover:border-accent/40">
               <span className="block mb-2 text-3xl font-serif leading-none text-accent/50">"</span>
               <p className="text-base font-semibold leading-[1.8] text-ink/85 italic">
-                I like understanding how systems work underneath, not just calling APIs — so the
-                software I write stays debuggable, documented and maintainable.
+                I build systems from first principles — not fragile demos. Clean schemas, explicit
+                interfaces, real security headers, and AI workflows your team can actually maintain.
               </p>
             </blockquote>
 
@@ -56,8 +54,8 @@ export default function About() {
                 {site.availability}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/8 bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink/55">
-                <GraduationCap size={11} className="text-accent-light" />
-                B.Sc. Computer Science
+                <ShieldCheck size={11} className="text-accent-light" />
+                GBP / EUR / USD B2B Invoicing
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/8 bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink/55">
                 <MapPin size={11} className="text-accent-light" />
@@ -83,10 +81,10 @@ export default function About() {
               ))}
             </div>
 
-            {/* Interests — direction of travel, deliberately not a second skills list */}
+            {/* Focus areas */}
             <div className="mt-8">
               <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-ink/35">
-                Interests
+                Core Domains
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {site.interests.map((interest) => (
@@ -98,7 +96,6 @@ export default function About() {
 
           {/* ── Right Column ── */}
           <div className="space-y-6">
-            {/* Identity Card */}
             <div className="card flex items-center justify-between p-6">
               <div className="flex items-center gap-4">
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-hover text-2xl font-black text-white shadow-glow">
@@ -107,31 +104,29 @@ export default function About() {
                 <div>
                   <h3 className="text-lg font-bold text-ink">{site.name}</h3>
                   <p className="text-xs font-medium text-accent-light mt-0.5">{site.role}</p>
-                  <p className="text-xs text-ink/40 mt-1">Computer Science Student · AI & Software Engineer</p>
+                  <p className="text-xs text-ink/45 mt-1">Independent B2B Contractor · UK &amp; EU Hours</p>
                 </div>
               </div>
               <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-ok/25 bg-ok/10 px-3 py-1 text-[11px] font-semibold text-ok">
                 <span className="h-1.5 w-1.5 rounded-full bg-ok" />
-                Available Now
+                Available
               </span>
             </div>
 
-            {/* Bio paragraphs */}
             <div className="space-y-4 text-sm leading-[1.9] text-ink/65 card p-6">
               {site.about.map((p) => (
                 <p key={p.slice(0, 40)}>{p}</p>
               ))}
             </div>
 
-            {/* Action buttons */}
             <div className="card p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-bold text-ink">Open to opportunities?</p>
-                <p className="text-xs text-ink/40 mt-0.5">Tell me about the role, the team, or the project.</p>
+                <p className="text-xs font-bold text-ink">Have a build or overflow sprint coming up?</p>
+                <p className="text-xs text-ink/40 mt-0.5">Send your brief — I reply same day during UK/EU hours.</p>
               </div>
               <div className="flex flex-wrap gap-2.5">
                 <a href={`mailto:${site.email}`} className="btn-primary text-xs py-2.5 px-5">
-                  Get In Touch <ArrowUpRight size={14} />
+                  Email Me <ArrowUpRight size={14} />
                 </a>
                 {site.socials.map((s) => (
                   <a

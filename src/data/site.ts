@@ -1,43 +1,40 @@
 import type { SiteConfig } from '../types';
 
 /**
- * SINGLE source of truth for personal info.
- * DUMMY values marked with a comment — replace them here and the
- * whole site (header, hero, contact, footer) updates at once.
- *
- * Positioning: this site leads with professional credibility (student, engineer,
- * internship-ready) and keeps the freelance offer as a secondary path. Keep the
- * wording factual — no superlatives, no invented metrics.
+ * Single source of truth for personal positioning and contact details.
+ * Positioned for UK, European, and global B2B freelance & contract engineering.
  */
 export const site: SiteConfig = {
   name: 'Ifeanyi Agada',
-  role: 'AI Engineer • Backend / Full-Stack Developer',
-  shortRole: 'AI Engineer / Backend & Full-Stack',
-  availability: 'Open to IT / Internship Opportunities',
-  availabilityShort: 'Open to IT & Internships',
-  intro: 'Computer Science student at the University of Ibadan.',
+  role: 'Full-Stack & AI Engineer',
+  shortRole: 'Full-Stack & AI Engineer',
+  availability: 'Available for UK & EU Contracts · UTC+1',
+  availabilityShort: 'Available for UK & EU Contracts',
+  intro: 'TypeScript / Next.js · Python / FastAPI · AI Agents, RAG & MCP Servers',
   valueProp:
-    'I build backend services, full-stack web applications and AI-powered systems — from REST APIs and database design through to computer vision and tool-calling agents.',
+    'I design and ship production web applications and practical AI systems — multi-stage agents, pgvector RAG, MCP integrations, and full-stack SaaS products — for startups and digital agencies across the UK, Europe, and remote teams worldwide.',
   about: [
-    'I am a Computer Science student at the University of Ibadan. I build software and AI systems, and my strongest practical ground is Python: backend services, REST APIs, database design, and the AI layer that sits on top of them.',
-    'That work has been hands-on rather than theoretical — a Flask streaming platform with an automated publishing bot, a FastAPI marketplace with AI triage and escrow payments, an MCP server that gives coding agents persistent engineering memory, and a browser-based canvas editor in React and TypeScript.',
-    'Most of what I build now happens with other people. I contributed to IntelliCT, a computer vision system for intelligent transportation that took first place at the IESA Forge the Future Hackathon 2026, and I build alongside Team Devions. I care about systems that stay debuggable and documented, and I am still learning — deliberately, and in public.',
+    'I am an independent full-stack and AI engineer working across TypeScript/Next.js and Python/FastAPI. My focus is shipping systems that survive real users — clean PostgreSQL data models, hardened authentication, automated tests, and AI layers engineered for reliability rather than demos.',
+    'Recent builds span approval-first AI agent platforms with pgvector memory and Remote MCP servers (Pulse Desk), zero-server-cost browser AI tools powered by Whisper and WebCodecs (CapLocal), AI voice-dispatch and Stripe escrow backends (ServiceSync), and high-throughput Next.js platforms (Touchline).',
+    'Operating on UTC+1 gives me full working-day overlap with teams in London (GMT/BST) and across Europe (CET/CEST). I work on straightforward B2B independent-contractor terms with GBP, EUR, or USD invoicing, written IP assignment, and GDPR-safe development practices.',
   ],
   interests: [
-    'AI Engineering',
-    'Computer Vision',
-    'Backend Systems',
-    'AI Agents',
-    'RAG',
-    'MCP',
-    'Full-Stack Development',
-    'Software Engineering',
+    'AI Agents & Orchestration',
+    'MCP Servers',
+    'RAG & pgvector',
+    'Next.js & TypeScript',
+    'FastAPI & Python',
+    'SaaS Architecture',
+    'Browser AI & WebCodecs',
+    'B2B Product Engineering',
   ],
   email: 'ifeanyiagada123@gmail.com',
-  location: 'Nigeria (remote worldwide)',
+  // Paste your free Cal.com booking URL here (e.g. 'https://cal.com/ifeanyi-agada/15min')
+  // to automatically enable the "Book a 15-min Call" button in the Hero & Contact sections.
+  calUrl: '',
+  location: 'Remote · UK & EU Hours (UTC+1)',
   socials: [
-    { label: 'GitHub',    href: 'https://github.com/Ifeanyi-design' },
-    { label: 'LinkedIn',  href: 'https://www.linkedin.com/in/ifeanyi-agada-763215368/' },
-    { label: 'WhatsApp',  href: 'https://wa.me/2347038039526' },
+    { label: 'GitHub', href: 'https://github.com/Ifeanyi-design' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ifeanyi-agada-763215368/' },
   ],
 };

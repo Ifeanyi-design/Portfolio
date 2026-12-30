@@ -1,29 +1,20 @@
 import Header from './components/Header';
 import Hero from './components/Hero';
 import WorkSection from './components/WorkSection';
-import Skills from './components/Skills';
-import Experience from './components/Experience';
-import Education from './components/Education';
-import Leadership from './components/Leadership';
-import Recognition from './components/Recognition';
-import Focus from './components/Focus';
 import Services from './components/Services';
 import Process from './components/Process';
+import Skills from './components/Skills';
+import Recognition from './components/Recognition';
 import About from './components/About';
-import Opportunity from './components/Opportunity';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 /**
- * One-page flow, restructured for recruiters and placement coordinators:
+ * Commercial engineering portfolio flow for UK, EU, and global B2B clients:
  *
- *   identity → proof (work) → capability (skills) → experience → education →
- *   team work → recognition → current focus → services (secondary) →
- *   how a project runs → the person → availability → contact.
- *
- * The freelance offer still exists, but it now sits *after* the professional
- * credibility. The two scrolling technology marquees that used to repeat the
- * same list twice are gone — that content lives in the grouped Skills section.
+ *   positioning (hero) → shipped proof (work) → buyable packages (services) →
+ *   delivery process → technical stack (skills) → awards (recognition) →
+ *   engineering approach (about) → direct contact.
  */
 export default function App() {
   return (
@@ -32,16 +23,11 @@ export default function App() {
       <main>
         <Hero />
         <WorkSection />
-        <Skills />
-        <Experience />
-        <Education />
-        <Leadership />
-        <Recognition />
-        <Focus />
         <Services />
         <Process />
+        <Skills />
+        <Recognition />
         <About />
-        <Opportunity />
         <Contact />
       </main>
       <Footer />

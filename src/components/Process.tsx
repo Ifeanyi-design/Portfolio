@@ -1,40 +1,35 @@
 import { MessageCircle, FileCheck2, Hammer, Rocket, Check } from 'lucide-react';
 
-/**
- * Process section — for the client-side visitor who is deciding whether
- * commissioning a developer is risky. It answers "what actually happens if I
- * message this person?" before they have to ask. Kept deliberately secondary:
- * it sits below the professional content, not above it.
- */
 const steps = [
   {
     icon: MessageCircle,
-    title: 'Free intro conversation',
-    desc: 'You describe what the product needs in plain language — by message or call, whichever suits you. No jargon, no obligation, no charge.',
+    title: '15-min scope call',
+    desc: 'We walk through your product goals, timeline, and technical constraints during UK/EU business hours — plain English, zero sales pressure.',
   },
   {
     icon: FileCheck2,
-    title: 'Fixed scope & price',
-    desc: 'You get a written plan — what is being built, what it costs, and when it lands — before any code is written.',
+    title: 'Fixed scope & IP terms',
+    desc: 'You receive a clear written specification, milestone schedule, fixed price (or weekly rate), and written IP assignment before code starts.',
   },
   {
     icon: Hammer,
-    title: 'Build in weekly milestones',
-    desc: 'You see working progress every week on a private link, so there are no surprises at the end.',
+    title: 'Weekly staging builds',
+    desc: 'You inspect working software on a private preview link every week with clean PRs, automated tests, and async updates.',
   },
   {
     icon: Rocket,
-    title: 'Launch & handover',
-    desc: 'I deploy it, hand over the source code, document it, and stay available after launch.',
+    title: 'Launch & clean handover',
+    desc: 'I deploy to your infrastructure, transfer full source code and docs, and stay available for post-launch support or Phase 2 sprints.',
   },
 ] as const;
 
 const included = [
-  'Written scope before payment',
-  'Source code you own outright',
-  'Deployment handled for you',
-  'Documentation & handover',
-  'Post-launch support window',
+  'Written scope & timeline upfront',
+  'Full IP & source code transfer',
+  'B2B invoicing (GBP / EUR / USD)',
+  'GDPR-safe test-data workflow',
+  'Production deploy & documentation',
+  'Post-launch bug-fix window',
 ] as const;
 
 export default function Process() {
@@ -45,14 +40,14 @@ export default function Process() {
         {/* Header */}
         <div className="mb-14 max-w-2xl">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-light">
-            For Client Work
+            How We Work Together
           </p>
           <h2 className="text-4xl font-black leading-tight sm:text-5xl">
-            How a project <span className="text-gradient">actually runs</span>
+            Zero-Friction <span className="text-gradient">B2B Delivery</span>
           </h2>
           <p className="mt-4 text-sm leading-[1.85] text-ink/55">
-            If you are commissioning work rather than hiring me onto a team, here is exactly what
-            happens from first message to launch — so there is nothing left to guess at.
+            Hiring an independent remote engineer should feel simpler than managing an agency.
+            Here is exactly how every sprint runs from first conversation to launch.
           </p>
         </div>
 
@@ -60,7 +55,6 @@ export default function Process() {
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(({ icon: Icon, title, desc }, i) => (
             <li key={title} className="card relative flex flex-col p-6 hover:border-accent/35 transition-all">
-              {/* Step number */}
               <span
                 aria-hidden
                 className="absolute right-5 top-4 text-4xl font-black leading-none text-white/[0.055] select-none"
@@ -78,11 +72,11 @@ export default function Process() {
           ))}
         </ol>
 
-        {/* What every engagement includes */}
+        {/* Included checklist */}
         <div className="card mt-8 flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/35">
-              Included in every project
+              Standard on every UK &amp; EU engagement
             </p>
             <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {included.map((item) => (

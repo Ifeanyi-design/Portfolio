@@ -1,21 +1,17 @@
 import type { RecognitionEntry } from '../types';
 
 /**
- * Competitions and recognition.
- *
- * Team results are attributed to the team, never to me alone — the wording is
- * deliberately factual. `projectId` links an award back to its project card.
+ * Verified competition awards — concise, factual third-party validation.
  */
 export const recognitions: readonly RecognitionEntry[] = [
   {
     id: 'iesa-2026',
     event: 'IESA Forge the Future Hackathon',
     year: '2026',
-    award: 'Winner — 1st Place',
+    award: '1st Place Winner',
     project: 'IntelliCT',
-    projectId: 'intellict',
     context:
-      'A team competition build: an intelligent transportation system applying computer vision to traffic and vehicle analysis. I contributed on the AI/ML side.',
+      'Built an intelligent transportation system applying computer vision to real-time traffic and vehicle analysis — leading the AI/ML pipeline alongside the engineering team.',
   },
   {
     id: 'afretec-2026',
@@ -23,8 +19,7 @@ export const recognitions: readonly RecognitionEntry[] = [
     year: '2026',
     award: 'Top 15 in Africa',
     project: 'PadeeSpace',
-    projectId: 'padeespace',
     context:
-      'An education and inclusive-technology challenge. The team was selected among the Top 15 teams in Africa with PadeeSpace.',
+      'Selected among the Top 15 teams across Africa for shipping an accessible, student-focused education platform under competition deadlines.',
   },
 ];

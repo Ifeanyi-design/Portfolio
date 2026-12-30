@@ -1,89 +1,67 @@
-import type { FocusArea, SkillGroup } from '../types';
+import type { SkillGroup } from '../types';
 
 /**
- * Grouped skills — replaces the repeated technology marquees.
- *
- * `level` is intentionally coarse (Core / Applied / Working Knowledge /
- * Exploring). There are no star ratings here: a 4/5 says nothing, cannot be
- * verified, and reads as padding to the engineers who read this page.
+ * Grouped technical stack reflecting real shipped repositories.
  */
 export const skillGroups: readonly SkillGroup[] = [
   {
-    id: 'backend',
-    title: 'Backend / Software Engineering',
+    id: 'ai-engineering',
+    title: 'AI Engineering & Agents',
     level: 'Core',
-    note: 'Where I am strongest — APIs, data modelling, authentication and background work.',
+    note: 'Production LLM pipelines, semantic retrieval, tool-calling agents, and Remote MCP servers.',
     skills: [
-      'Python', 'FastAPI', 'Flask', 'REST APIs', 'PostgreSQL',
-      'SQLAlchemy', 'SQLModel', 'JWT Authentication', 'Redis', 'Celery',
+      'AI Agents', 'MCP Servers', 'RAG', 'pgvector',
+      'Tool Calling', 'OpenAI / Claude / Gemini', 'Whisper / Transformers.js', 'LangGraph',
     ],
   },
   {
-    id: 'ai-engineering',
-    title: 'AI Engineering',
-    level: 'Applied',
-    note: 'Shipped systems: agents with persistent memory, tool-calling and semantic retrieval.',
+    id: 'backend',
+    title: 'Backend & API Architecture',
+    level: 'Core',
+    note: 'Typed APIs, relational data modelling, hardened auth, escrow payments, and background workers.',
     skills: [
-      'LLMs', 'RAG', 'AI Agents', 'Tool Calling', 'LangGraph',
-      'MCP', 'Semantic Search', 'pgvector',
+      'Python', 'FastAPI', 'Flask', 'NestJS', 'PostgreSQL',
+      'SQLModel / Prisma / Drizzle', 'REST APIs', 'Redis / BullMQ', 'Stripe', 'pytest',
     ],
   },
   {
     id: 'frontend',
-    title: 'Frontend / Application Development',
-    level: 'Applied',
-    note: 'Typed, responsive interfaces — including a canvas editor built on react-konva.',
+    title: 'Frontend & Interactive UI',
+    level: 'Core',
+    note: 'Fast Next.js apps, browser-local WebCodecs/WASM tools, canvas editors, and mobile clients.',
     skills: [
-      'React', 'TypeScript', 'Vite', 'Tailwind CSS',
-      'React Native', 'Zustand', 'JavaScript',
-    ],
-  },
-  {
-    id: 'ai-ml',
-    title: 'AI / Machine Learning',
-    level: 'Working Knowledge',
-    note: 'Coursework plus hands-on experimentation — models, data handling and evaluation.',
-    skills: [
-      'Python', 'scikit-learn', 'PyTorch', 'TensorFlow',
-      'Computer Vision', 'OpenCV', 'YOLO', 'NumPy', 'Pandas',
+      'TypeScript', 'Next.js', 'React', 'Tailwind CSS',
+      'Vite', 'Zustand', 'WebCodecs / FFmpeg.wasm', 'React Native / Expo',
     ],
   },
   {
     id: 'infrastructure',
-    title: 'Infrastructure / Services',
-    level: 'Working Knowledge',
-    note: 'Deployment and third-party services used across the projects above.',
+    title: 'Cloud, Data & Delivery',
+    level: 'Applied',
+    note: 'Containerized deployments, object storage, security headers, and automated CI workflows.',
     skills: [
-      'Supabase', 'Cloudflare', 'Stripe', 'Render', 'Vercel', 'Git',
+      'Docker', 'Neon / Supabase', 'Cloudflare R2', 'Vercel',
+      'Render', 'Alembic', 'GitHub Actions', 'Linux',
     ],
   },
-];
-
-/** "Current focus" — what I am actively building, in plain language. */
-export const focusAreas: readonly FocusArea[] = [
   {
-    id: 'ai-engineering',
-    title: 'AI Engineering',
-    desc: 'AI-powered systems that do real work rather than demos — agents, RAG workflows, tool-calling and MCP servers.',
+    id: 'computer-vision',
+    title: 'Applied ML & Computer Vision',
+    level: 'Applied',
+    note: 'Award-winning computer vision builds and real-time inference pipelines.',
+    skills: [
+      'PyTorch', 'OpenCV', 'YOLO', 'scikit-learn',
+      'NumPy', 'Pandas', 'WebGPU / WASM Inference',
+    ],
   },
   {
-    id: 'backend',
-    title: 'Backend Engineering',
-    desc: 'Python APIs with FastAPI and Flask, PostgreSQL data modelling, JWT authentication and Celery background work.',
-  },
-  {
-    id: 'full-stack',
-    title: 'Full-Stack Development',
-    desc: 'React and TypeScript applications with typed data layers and responsive, accessible interfaces.',
-  },
-  {
-    id: 'vision',
-    title: 'AI / Computer Vision',
-    desc: 'Computer vision experimentation — detection and recognition pipelines applied to problems like traffic analysis.',
-  },
-  {
-    id: 'software-engineering',
-    title: 'Software Engineering',
-    desc: 'Designing applications that stay maintainable: explicit interfaces, tests, documentation and honest trade-offs.',
+    id: 'delivery',
+    title: 'B2B Contract & Security Habits',
+    level: 'Core',
+    note: 'Built for UK and European clients who need clean handovers and zero surprises.',
+    skills: [
+      'Written IP Assignment', 'GDPR-Safe Test Data', 'Rate Limiting & CSP',
+      'AES-256-GCM Encryption', 'Weekly Staging Demos', 'Technical Docs',
+    ],
   },
 ];

@@ -1,62 +1,54 @@
 import { useRef } from 'react';
 import {
-  ArrowRight, ArrowUpRight, FolderOpen, Rocket, Trophy, Briefcase,
-  GraduationCap, Users, Sparkles,
+  ArrowRight, ArrowUpRight, FolderOpen, Rocket, Clock, Trophy,
+  Cpu, Layers, Globe, ShieldCheck, Sparkles, Terminal, Calendar,
 } from 'lucide-react';
 import { site } from '../data/site';
 import { projects } from '../data/projects';
-import { experience } from '../data/experience';
 import { recognitions } from '../data/recognition';
 
-/** A link is real only when it exists and is not the '#' placeholder. */
 const isRealLink = (href: string | undefined): boolean =>
   typeof href === 'string' && href.length > 0 && href !== '#';
 
-// Every number is computed from the real data files, so a recruiter can verify
-// it by scrolling — and it can never drift out of sync. No invented metrics,
-// and none of the old marketing figures ("100% Remote Worldwide") survive.
 const stats = [
-  { icon: FolderOpen, value: String(projects.length),                                              label: 'Projects & Builds' },
-  { icon: Rocket,     value: String(projects.filter((p) => isRealLink(p.links.demo)).length),       label: 'Live Deployments' },
-  { icon: Trophy,     value: String(recognitions.length),                                           label: 'Competition Awards' },
-  { icon: Briefcase,  value: String(experience.length),                                             label: 'IT / SIWES Placement' },
+  { icon: FolderOpen, value: String(projects.length),                                        label: 'Flagship Systems' },
+  { icon: Rocket,     value: String(projects.filter((p) => isRealLink(p.links.demo)).length), label: 'Live Deployments' },
+  { icon: Clock,      value: 'UTC+1',                                                        label: 'UK & EU Overlap' },
+  { icon: Trophy,     value: String(recognitions.length),                                     label: '2026 Awards' },
 ];
 
-// Mirrors the detail in the Experience / Education / Recognition sections —
-// the hero exists so a recruiter gets the whole profile in one screen.
 const glance = [
   {
-    icon: GraduationCap,
-    label: 'B.Sc. Computer Science',
-    detail: 'University of Ibadan · current student',
+    icon: Cpu,
+    label: 'AI Agents, RAG & MCP Servers',
+    detail: 'Multi-stage LLM pipelines, pgvector memory, voice dispatch & BYOK routing',
   },
   {
-    icon: Briefcase,
-    label: 'IT / Software Development Intern',
-    detail: 'HIIT PLC · May – Aug 2026',
+    icon: Layers,
+    label: 'Full-Stack SaaS Delivery',
+    detail: 'Next.js, TypeScript, Python/FastAPI, PostgreSQL, Stripe & hardened auth',
   },
   {
-    icon: Trophy,
-    label: '1st Place — IESA Forge the Future Hackathon 2026',
-    detail: 'IntelliCT · computer vision, built with the team',
+    icon: Globe,
+    label: 'Full UK & EU Working Hours',
+    detail: 'Real-time Slack, PR reviews & calls aligned with GMT/BST and CET/CEST',
   },
   {
-    icon: Users,
-    label: 'Team Devions',
-    detail: 'Admin / Technical Contributor',
+    icon: ShieldCheck,
+    label: 'B2B Contract-Ready',
+    detail: 'GBP / EUR / USD invoicing, written IP transfer & GDPR-safe test workflows',
   },
 ];
 
-/** Shared by the desktop column and the mobile stack below it. */
 function GlanceCard() {
   return (
     <div className="card p-6 shadow-lg">
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ink/40">
-          At a Glance
+          Why Teams Hire Me
         </p>
         <span className="rounded-md border border-accent/20 bg-accent-muted px-2.5 py-1 text-[10px] font-semibold text-accent-light">
-          Student · Engineer
+          B2B · Remote
         </span>
       </div>
 
@@ -68,7 +60,7 @@ function GlanceCard() {
             </span>
             <span className="min-w-0">
               <span className="block text-xs font-bold leading-snug text-ink">{label}</span>
-              <span className="mt-0.5 block text-[11px] leading-[1.5] text-ink/40">{detail}</span>
+              <span className="mt-0.5 block text-[11px] leading-[1.5] text-ink/45">{detail}</span>
             </span>
           </li>
         ))}
@@ -80,8 +72,6 @@ function GlanceCard() {
 export default function Hero() {
   const spotlightRef = useRef<HTMLDivElement>(null);
 
-  // Perf: mutate the spotlight's style directly instead of setState —
-  // a mousemove-driven re-render of the whole Hero would jank on low-end hardware.
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const el = spotlightRef.current;
     if (!el) return;
@@ -97,7 +87,7 @@ export default function Hero() {
       onMouseMove={handleMouseMove}
       className="relative min-h-screen hero-glow dot-grid overflow-hidden pt-40 pb-24"
     >
-      {/* Cursor spotlight — style mutated via ref, no re-render (see handleMouseMove) */}
+      {/* Cursor spotlight */}
       <div
         ref={spotlightRef}
         aria-hidden
@@ -107,7 +97,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Ambient accent washes — pre-blurred gradients, no CSS filter (cheap on old GPUs) */}
+      {/* Ambient accent washes */}
       <div
         aria-hidden
         className="pointer-events-none absolute -left-24 top-10 h-[26rem] w-[26rem]"
@@ -136,9 +126,9 @@ export default function Hero() {
               </span>
             </div>
 
-            {/* Hello subtitle */}
+            {/* Eyebrow */}
             <p className="mb-2 text-xs font-bold tracking-[0.25em] text-ink/40 uppercase">
-              Hello, I'm
+              Independent Engineer
             </p>
 
             {/* Headline Name */}
@@ -149,17 +139,17 @@ export default function Hero() {
             </h1>
 
             {/* Role Title */}
-            <p className="mt-4 text-xl font-semibold text-ink/60 sm:text-2xl">
+            <p className="mt-4 text-xl font-semibold text-ink/70 sm:text-2xl">
               {site.role}
             </p>
 
-            {/* Student line — the first thing a recruiter should register */}
-            <p className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-ink/50">
-              <GraduationCap size={15} className="shrink-0 text-accent-light" aria-hidden />
+            {/* Core Stack Line */}
+            <p className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-ink/55">
+              <Terminal size={15} className="shrink-0 text-accent-light" aria-hidden />
               {site.intro}
             </p>
 
-            {/* Value Proposition */}
+            {/* Commercial Value Proposition */}
             <p className="mt-5 max-w-lg text-base leading-[1.8] text-ink/60">
               {site.valueProp}
             </p>
@@ -167,14 +157,25 @@ export default function Hero() {
             {/* Action Buttons */}
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a href="#work" className="btn-primary">
-                View My Work <ArrowRight size={16} />
+                See Shipped Work <ArrowRight size={16} />
               </a>
-              <a href="#experience" className="btn-ghost">
-                View Experience <ArrowUpRight size={16} />
+              <a href="#services" className="btn-ghost">
+                Packages &amp; Rates <ArrowUpRight size={16} />
               </a>
-              <a href="#contact" className="btn-ghost">
-                Let's Talk
-              </a>
+              {site.calUrl ? (
+                <a
+                  href={site.calUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost"
+                >
+                  <Calendar size={15} /> Book 15-min Call
+                </a>
+              ) : (
+                <a href="#contact" className="btn-ghost">
+                  Let's Talk
+                </a>
+              )}
             </div>
 
             {/* Social row */}
@@ -197,7 +198,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ── Right Column: facts a recruiter can verify ── */}
+          {/* ── Right Column: commercial proof at a glance ── */}
           <div className="hidden lg:flex flex-col gap-3.5 animate-fade-up">
 
             {/* 2×2 Stat Tiles */}

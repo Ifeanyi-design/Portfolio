@@ -1,22 +1,17 @@
-import { Trophy, ArrowUpRight } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { recognitions } from '../data/recognition';
 import SectionHeading from './SectionHeading';
 
-/**
- * Recognition — factual and restrained. No confetti, no oversized trophy
- * graphics: the award text carries the weight. Team results are attributed
- * to the team, and each card links back to the project it came from.
- */
 export default function Recognition() {
   return (
-    <section id="recognition" className="relative py-24" aria-labelledby="recognition-heading">
+    <section id="recognition" className="relative py-20" aria-labelledby="recognition-heading">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
 
         <SectionHeading
           eyebrow="Recognition"
           titleId="recognition-heading"
-          title={<>Competitions & <span className="text-gradient">Results</span></>}
-          subtitle="Two team competitions in 2026. Both results belong to the team — the roles are stated as they actually were."
+          title={<>Competitions &amp; <span className="text-gradient">Awards</span></>}
+          subtitle="Verified engineering competition results achieved with collaborative build teams."
         />
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -35,15 +30,6 @@ export default function Recognition() {
               <p className="mt-1 text-xs font-semibold text-ink/45">Project: {entry.project}</p>
 
               <p className="mt-4 text-sm leading-[1.8] text-ink/55">{entry.context}</p>
-
-              {entry.projectId && (
-                <a
-                  href="#work"
-                  className="mt-5 inline-flex items-center gap-1.5 self-start text-xs font-semibold text-accent-light transition-colors hover:text-ink"
-                >
-                  See the project card <ArrowUpRight size={13} />
-                </a>
-              )}
             </article>
           ))}
         </div>

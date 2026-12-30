@@ -2,25 +2,19 @@ import { ArrowUpRight } from 'lucide-react';
 import { skillGroups } from '../data/skills';
 import SectionHeading from './SectionHeading';
 
-/**
- * Grouped skills. This replaces the two scrolling technology marquees that
- * used to repeat the same list twice — the content is identical, but here it
- * is readable, categorised and carries an honest coarse level instead of a
- * fabricated star rating.
- */
 export default function Skills() {
   return (
     <section id="skills" className="relative py-24" aria-labelledby="skills-heading">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
 
         <SectionHeading
-          eyebrow="Technical Skills"
+          eyebrow="Technical Stack"
           titleId="skills-heading"
           title={<>What I <span className="text-gradient">Build With</span></>}
-          subtitle="Grouped by how I actually use them. Levels are deliberately coarse — Core, Applied, Working Knowledge — because a star rating would tell you nothing."
+          subtitle="Production tools backed by shipped repositories — spanning AI agents, MCP servers, FastAPI backends, Next.js frontends, and B2B delivery standards."
           action={
-            <a href="#experience" className="btn-ghost shrink-0 text-xs py-2.5">
-              See Where I've Worked <ArrowUpRight size={14} />
+            <a href="#services" className="btn-ghost shrink-0 text-xs py-2.5">
+              See Packages <ArrowUpRight size={14} />
             </a>
           }
         />

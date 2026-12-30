@@ -7,11 +7,10 @@ import ImageModal, { type ModalImageData } from './ImageModal';
 
 type FilterCategory = 'all' | Project['category'];
 
-/** Tabs are derived from the data — counts can never drift out of sync again. */
 const TABS: readonly { id: FilterCategory; label: string }[] = [
   { id: 'all', label: 'All Projects' },
-  { id: 'ai',  label: 'AI & Automation' },
-  { id: 'web', label: 'Web Applications' },
+  { id: 'ai',  label: 'AI & Agents' },
+  { id: 'web', label: 'Full-Stack Web' },
 ];
 
 export default function WorkSection() {
@@ -40,19 +39,19 @@ export default function WorkSection() {
         <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-light">
-              Selected Work
+              Selected Shipped Work
             </p>
             <h2 className="text-4xl font-black leading-tight sm:text-5xl">
-              Things I've <span className="text-gradient">Built</span>
+              Production <span className="text-gradient">Systems</span>
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-[1.8] text-ink/50">
-              {counts.all} projects across backend systems, AI engineering, computer vision and
-              product development. Each card states my role — several were built with a team, and
-              the ones that were are labelled as such.
+              {counts.all} shipped applications across AI agent orchestration, MCP servers,
+              browser-local WebCodecs AI, and full-stack Next.js / FastAPI platforms. Click any
+              preview to inspect full-size.
             </p>
           </div>
-          <a href="#experience" className="btn-ghost shrink-0 text-xs py-2.5">
-            View Experience <ArrowUpRight size={14} />
+          <a href="#services" className="btn-ghost shrink-0 text-xs py-2.5">
+            View Packages <ArrowUpRight size={14} />
           </a>
         </div>
 

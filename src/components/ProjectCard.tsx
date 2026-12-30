@@ -1,6 +1,6 @@
 import {
-  ExternalLink, GitFork, Film, Palette, BrainCircuit, Zap, Printer, Clapperboard,
-  Maximize2, CarFront, GraduationCap, Trophy,
+  ExternalLink, GitFork, Palette, BrainCircuit, Zap,
+  Maximize2, Trophy, Bot, Captions, Tv,
 } from 'lucide-react';
 import type { Project } from '../types';
 import type { ModalImageData } from './ImageModal';
@@ -10,22 +10,18 @@ interface Props {
   onExpandImage?: (data: ModalImageData) => void;
 }
 
-/* Single consistent icon per project — no emoji */
 function ProjectIcon({ id }: { id: string }) {
   const map: Record<string, React.ReactNode> = {
-    'intellict':     <CarFront size={20} />,
-    'maxcinema':     <Film size={20} />,
-    'manga-forge':   <Palette size={20} />,
-    'atlas':         <BrainCircuit size={20} />,
-    'servicesync':   <Zap size={20} />,
-    'gregbuk':       <Printer size={20} />,
-    'zara-video':    <Clapperboard size={20} />,
-    'padeespace':    <GraduationCap size={20} />,
+    'pulse-desk':  <Bot size={20} />,
+    'caplocal':    <Captions size={20} />,
+    'servicesync': <Zap size={20} />,
+    'atlas':       <BrainCircuit size={20} />,
+    'touchline':   <Tv size={20} />,
+    'manga-forge': <Palette size={20} />,
   };
   return <>{map[id] ?? <Zap size={20} />}</>;
 }
 
-/** A link is real only when it exists and is not the '#' placeholder. */
 function isRealLink(href: string | undefined): href is string {
   return typeof href === 'string' && href.length > 0 && href !== '#';
 }
@@ -37,7 +33,7 @@ export default function ProjectCard({ project, onExpandImage }: Props) {
   return (
     <article className="card group flex flex-col overflow-hidden hover:scale-[1.01]">
 
-      {/* Accent top bar — single indigo for all cards */}
+      {/* Accent top bar */}
       <div className="h-[2px] w-full bg-gradient-to-r from-accent to-accent-light opacity-70" />
 
       {/* Header row */}
@@ -65,19 +61,16 @@ export default function ProjectCard({ project, onExpandImage }: Props) {
             )}
           </div>
 
-          {/* Role — makes collaborative work explicit instead of looking solo */}
           <p className="mt-1.5 text-[11px] font-semibold text-ink/40">
             Role · <span className="text-accent-light">{project.role}</span>
           </p>
 
-          {/* What this card demonstrates, for a technical reader */}
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (
               <span key={tag} className="chip">{tag}</span>
             ))}
           </div>
 
-          {/* Verified recognition, when there is one */}
           {project.recognition && (
             <span className="mt-3 inline-flex items-start gap-1.5 rounded-lg border border-accent/25 bg-accent-muted px-2.5 py-1.5 text-[11px] font-semibold leading-snug text-accent-light">
               <Trophy size={12} className="mt-[1px] shrink-0" aria-hidden />
@@ -111,7 +104,6 @@ export default function ProjectCard({ project, onExpandImage }: Props) {
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-card/60 via-transparent to-transparent opacity-40 group-hover/img:opacity-10 transition-opacity" />
 
-            {/* Hover overlay hint */}
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity bg-black/40 backdrop-blur-[2px]">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-card/90 border border-white/20 px-3 py-1.5 text-xs font-semibold text-white shadow-xl transition-transform transform scale-95 group-hover/img:scale-100">
                 <Maximize2 size={13} className="text-accent-light" /> Full View
@@ -124,7 +116,7 @@ export default function ProjectCard({ project, onExpandImage }: Props) {
               <ProjectIcon id={project.id} />
             </div>
             <span className="absolute bottom-3 right-3 text-[10px] font-semibold uppercase tracking-wider text-ink/35">
-              Screenshot coming soon
+              Architecture walkthrough available on request
             </span>
           </div>
         )}
@@ -149,33 +141,43 @@ export default function ProjectCard({ project, onExpandImage }: Props) {
       {/* Stack tags */}
       <div className="mx-6 mb-5 flex flex-wrap gap-1.5">
         {project.stack.map((t) => (
-          <span key={t}
-            className="rounded-full border border-white/8 bg-surface-elevated px-2.5 py-0.5 text-[11px] font-medium text-ink/45">
+          <span
+            key={t}
+            className="rounded-full border border-white/8 bg-surface-elevated px-2.5 py-0.5 text-[11px] font-medium text-ink/45"
+          >
             {t}
           </span>
         ))}
       </div>
 
-      {/* Links — rendered honestly: only real URLs become buttons */}
+      {/* Links */}
       <div className="mt-auto flex gap-2.5 border-t border-surface-border p-6 pt-4">
         {hasDemo && (
-          <a href={project.links.demo} target="_blank" rel="noopener noreferrer"
-             className="btn-primary flex-1 justify-center py-2.5 text-xs">
+          <a
+            href={project.links.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary flex-1 justify-center py-2.5 text-xs"
+          >
             Live Demo <ExternalLink size={13} />
           </a>
         )}
         {hasGithub && (
-          <a href={project.links.github} target="_blank" rel="noopener noreferrer"
-             className={hasDemo
-               ? 'btn-ghost flex-1 justify-center py-2.5 text-xs'
-               : 'btn-primary flex-1 justify-center py-2.5 text-xs'}>
+          <a
+            href={project.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={hasDemo
+              ? 'btn-ghost flex-1 justify-center py-2.5 text-xs'
+              : 'btn-primary flex-1 justify-center py-2.5 text-xs'}
+          >
             <GitFork size={14} /> {hasDemo ? 'GitHub' : 'View GitHub Repository'}
             {!hasDemo && <ExternalLink size={13} />}
           </a>
         )}
         {!hasDemo && !hasGithub && (
           <p className="flex-1 text-center text-xs font-medium text-ink/40 py-2.5">
-            Built with a team — details on request
+            Private client repository — walkthrough on request
           </p>
         )}
       </div>

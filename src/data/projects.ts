@@ -1,88 +1,85 @@
 import type { Project } from '../types';
 
 /**
- * SINGLE source of truth for project cards.
- * Screenshots live in public/screenshots/ — reference them as '/screenshots/<file>.png'.
- * Set image.desktop to null and a "Screenshot coming soon" placeholder renders instead.
- *
- * ORDER IS DELIBERATE: it leads with the work that best demonstrates engineering
- * relevance for internships and IT placements, not with the most recent work.
- * `role` is never upgraded — collaborative projects say so explicitly.
+ * Six flagship shipped projects verified directly from production deployments
+ * and active repositories — structured as commercial Problem → Solution case studies.
  */
 export const projects: readonly Project[] = [
   {
-    id: 'intellict',
-    outcomeTitle: 'IntelliCT — computer vision for intelligent transportation',
-    tags: ['Computer Vision', 'AI Engineering', 'Team Project'],
-    role: 'AI/ML Contributor',
-    recognition: 'Winner — IESA Forge the Future Hackathon 2026',
+    id: 'pulse-desk',
+    outcomeTitle: 'Approval-first AI social operations OS with Remote MCP Server',
+    tags: ['AI Engineering', 'MCP Server', 'Full-Stack SaaS'],
+    role: 'Lead Engineer',
     category: 'ai',
     problem:
-      'Traffic monitoring is still largely manual: reading plates, classifying vehicles and spotting congestion takes people, and it does not scale to a whole road network.',
+      'Agencies and lean product teams want AI to draft, format, and schedule multi-channel content, but generic wrappers either publish low-quality copy unchecked or lock teams into a single model vendor.',
     solution:
-      'A team-built intelligent transportation system that applies computer vision to traffic and vehicle analysis, developed collaboratively for the IESA Forge the Future Hackathon 2026.',
+      'An approval-first AI operating system built with Next.js, Prisma, and PostgreSQL/pgvector — combining a 3-stage Planner → Writer → Critic quality gate, encrypted BYOK model routing, and a Remote MCP Server.',
     features: [
-      'Computer vision pipeline for traffic and vehicle analysis',
-      'Automatic number plate recognition and vehicle classification',
-      'Built with the team — I contributed on the AI/ML side, not alone',
+      '3-stage Planner → Platform-Native Writer → Critic AI pipeline grounded in semantic pgvector brand memory',
+      'Remote MCP Server with one-time pair keys so Claude, ChatGPT, and Cursor can draft and schedule safely',
+      'AES-256-GCM BYOK key encryption, no-login client magic-link approvals, and browser-side media prep',
     ],
-    // TODO(verify): confirm this stack against the team repo before publishing.
-    stack: ['Python', 'OpenCV', 'YOLO', 'Computer Vision', 'PostgreSQL'],
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'pgvector', 'MCP', 'Cloudflare R2', 'Zod'],
     image: {
-      // TODO: drop a screenshot in public/screenshots/ then set the path here.
-      desktop: null,
+      desktop: '/screenshots/pulsedesk-home.png',
       mobile: null,
-      alt: 'IntelliCT intelligent transportation system showing traffic and vehicle detection',
+      alt: 'Pulse Desk approval-first AI social operations platform interface',
     },
-    links: { demo: '#', github: '#' },
+    links: {
+      demo: '#',
+      github: 'https://github.com/Ifeanyi-design/pulse-desk',
+    },
     isConcept: false,
-    statusLabel: 'Hackathon Winner',
+    statusLabel: 'Open Source AI',
   },
   {
-    id: 'atlas',
-    outcomeTitle: 'Atlas — memory & decision guardrails MCP for AI agents',
-    tags: ['AI Engineering', 'Backend', 'Developer Tools'],
-    role: 'Solo Developer',
+    id: 'caplocal',
+    outcomeTitle: '100% browser-local AI auto-caption & video studio PWA',
+    tags: ['Browser AI', 'WebCodecs', 'TypeScript PWA'],
+    role: 'Solo Engineer',
     category: 'ai',
     problem:
-      'AI coding agents start fresh tasks without prior context, silently reversing architecture decisions or repeating settled engineering debates.',
+      'Creator and marketing teams pay recurring cloud GPU fees and wait on slow uploads just to generate animated captions, compress footage, or reframe clips for 9:16 social formats.',
     solution:
-      'An MCP server with a FastAPI backend and live dashboard that preserves engineering intent, detects conflicting instructions, and prevents token bloat.',
+      'A zero-signup Progressive Web App running Whisper transcription (Transformers.js WebGPU/WASM) and H.264 MP4 rendering (Mediabunny + WebCodecs) completely on the user’s device — zero uploads and zero server GPU cost.',
     features: [
-      'MCP server with decision logging, semantic search, and conflict detection',
-      'Dual storage support: local SQLite or production PostgreSQL + pgvector',
-      'Live audit dashboard with decision timelines and token-avoided metrics',
+      'On-device Whisper AI speech transcription via WebGPU/WASM with cached model weights and complete privacy',
+      'Hardware-accelerated H.264 MP4 rendering via WebCodecs with 10 animated caption styles and zero watermarks',
+      'Full browser media toolkit: video compressor, 9:16 resizer, MP3/WAV audio extractor, and platform safe zones',
     ],
-    stack: ['Python', 'FastAPI', 'MCP', 'PostgreSQL', 'pgvector', 'SQLite'],
+    stack: ['Next.js', 'TypeScript', 'Transformers.js', 'Whisper', 'WebCodecs', 'WASM', 'PWA'],
     image: {
-      desktop: '/screenshots/atlas-dashboard.png',
+      desktop: '/screenshots/caplocal-hero.png',
       mobile: null,
-      alt: 'Atlas engineering context dashboard showing decision summary and token metrics',
+      alt: 'CapLocal 100% browser-local AI auto-caption and creator tools studio',
     },
-    links: { demo: '#', github: 'https://github.com/Ifeanyi-design/ATLAS' },
+    links: {
+      demo: 'https://caplocal.vercel.app',
+      github: '#',
+    },
     isConcept: false,
-    statusLabel: 'Open Source MCP',
   },
   {
     id: 'servicesync',
-    outcomeTitle: 'AI-native home service marketplace with escrow payments',
-    tags: ['Backend', 'AI Engineering', 'Product Engineering'],
-    role: 'Solo Developer',
+    outcomeTitle: 'AI triage, automated voice dispatch & Stripe escrow platform',
+    tags: ['AI Agents', 'Voice Dispatch', 'FastAPI'],
+    role: 'Solo Engineer',
     category: 'ai',
     problem:
-      'Homeowners face slow responses and opaque pricing, while contractors waste hours triaging inquiries, writing quotes, and chasing payments.',
+      'Home and commercial service businesses lose high-intent leads to slow phone tag and manual quoting, while customers deal with opaque pricing and zero upfront payment protection.',
     solution:
-      'An AI operating system & marketplace featuring Gemini AI triage, automated contractor dispatch, upfront escrow protection, and live contractor portfolios.',
+      'A FastAPI operating layer and marketplace pairing conversational AI triage with an automated CALL-E voice dispatcher, provider-agnostic LLM routing, and upfront Stripe escrow payouts.',
     features: [
-      'Gemini AI conversational triage diagnosing issues and auto-matching local pros',
-      'Contractor dispatch dashboard with live workload, capacity, and reputation tracking',
-      'Upfront escrow payment infrastructure with Stripe payouts and wallet management',
+      'Provider-agnostic LLM intake (Gemini / Groq / Ollama) diagnosing jobs and auto-matching verified pros',
+      'CALL-E AI voice dispatcher that phones matched contractors and captures structured price, ETA, and availability',
+      'Upfront Stripe escrow infrastructure, Alembic migrations, and a 28-test offline pytest suite',
     ],
-    stack: ['FastAPI', 'Python', 'Google Gemini AI', 'PostgreSQL', 'SQLModel', 'Stripe', 'Alembic'],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLModel', 'Gemini / Groq / Ollama', 'Stripe', 'Alembic', 'pytest'],
     image: {
       desktop: '/screenshots/servicesync-landing.png',
       mobile: null,
-      alt: 'ServiceSync AI triage interface matching homeowners with verified local pros',
+      alt: 'ServiceSync AI triage and automated contractor dispatch interface',
     },
     links: {
       demo: 'https://servicesync-2lct.onrender.com/',
@@ -91,133 +88,84 @@ export const projects: readonly Project[] = [
     isConcept: false,
   },
   {
-    id: 'maxcinema',
-    outcomeTitle: 'Movie streaming platform that updates itself',
-    tags: ['Backend', 'Full-Stack', 'Automation'],
-    role: 'Solo Developer',
+    id: 'atlas',
+    outcomeTitle: 'Project-scoped MCP engineering memory for AI coding agents',
+    tags: ['MCP Server', 'RAG / pgvector', 'Developer Tools'],
+    role: 'Solo Engineer',
+    category: 'ai',
+    problem:
+      'AI coding agents start every new session blind to prior engineering intent — repeatedly debating settled trade-offs or silently reversing database, auth, and architectural decisions.',
+    solution:
+      'Built for OpenAI Build Week, ATLAS is a dedicated MCP server that persists structured architectural decisions with their rationale and warns agents before a conflicting change becomes code.',
+    features: [
+      'MCP tool suite (get_context, log_decision, search, override_conflict) blocking silent architecture drift',
+      'Dual storage backend: lightweight SQLite locally or shared PostgreSQL + pgvector for engineering teams',
+      'Searchable audit dashboard tracking decision timelines, conflict overrides, and estimated tokens avoided',
+    ],
+    stack: ['Python', 'FastAPI', 'MCP', 'PostgreSQL', 'pgvector', 'SQLite', 'Docker'],
+    image: {
+      desktop: '/screenshots/atlas-dashboard.png',
+      mobile: null,
+      alt: 'ATLAS engineering context dashboard displaying decision memory and token metrics',
+    },
+    links: {
+      demo: '#',
+      github: 'https://github.com/Ifeanyi-design/ATLAS',
+    },
+    isConcept: false,
+    statusLabel: 'Open Source MCP',
+  },
+  {
+    id: 'touchline',
+    outcomeTitle: 'Live football match centre, multi-view hub & staff admin console',
+    tags: ['Full-Stack Next.js', 'Hardened Auth', 'Real-Time Data'],
+    role: 'Solo Engineer',
     category: 'web',
     problem:
-      'Running a streaming site means uploading content, organizing categories and serving video files — repetitive work that eats hours.',
+      'High-traffic sports platforms struggle to deliver live scores, multi-game viewing, and persistent chat without blowing upstream API quotas or shipping weak session security.',
     solution:
-      'A Flask web app where a Telegram bot fetches and publishes movies automatically, with fast delivery through Cloudflare.',
+      'A full-stack Next.js and PostgreSQL/Drizzle match centre featuring live score tickers, 2/4-game Multiview, budgeted sync pipelines with advisory locks, and defense-in-depth authentication.',
     features: [
-      'Telegram bot auto-publishes new movies to the site',
-      'Fast, reliable streaming via Cloudflare CDN',
-      'Admin dashboard for managing the whole library',
+      'Live score ticker, tactical XI match centre, spoiler-free catch-up rail, 4-game Multiview, and Match Chat',
+      'Hardened security: scrypt password hashing, HMAC-signed Postgres sessions, rate limiting, and CSP/HSTS headers',
+      'Budgeted upstream sync jobs with PostgreSQL advisory locks plus a full staff moderation and rights console',
     ],
-    stack: ['Python', 'Flask', 'Jinja', 'Tailwind', 'PostgreSQL', 'Supabase', 'Cloudflare', 'Pyrogram'],
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Neon', 'Docker', 'REST APIs'],
     image: {
-      desktop: '/screenshots/maxcinema-desktop.png',
+      desktop: '/screenshots/touchline-home.png',
       mobile: null,
-      alt: 'MaxCinema movie streaming platform featuring latest releases and category filters',
+      alt: 'Touchline live football match centre showing real-time scores and upcoming fixtures',
     },
-    links: { demo: 'https://maxcinema.name.ng', github: 'https://github.com/Ifeanyi-design/maxcinema' },
+    links: {
+      demo: 'https://touchline-football-blush.vercel.app',
+      github: 'https://github.com/Ifeanyi-design/touchline-football',
+    },
     isConcept: false,
   },
   {
     id: 'manga-forge',
-    outcomeTitle: 'Browser-based manga & comic creation studio',
-    tags: ['Full-Stack', 'Developer Tools', 'Product Engineering'],
-    role: 'Solo Developer',
+    outcomeTitle: 'Browser-based interactive canvas & multi-page storyboarding studio',
+    tags: ['React Canvas', 'Offline-First', 'Product UI'],
+    role: 'Solo Engineer',
     category: 'web',
     problem:
-      'Comic creators juggle heavy desktop tools just to lay out panels, arrange speech bubbles, and manage multi-page storyboards.',
+      'Visual creators rely on heavy desktop suites just to lay out multi-panel grids, manage speech bubbles, organize chapters, and export clean storyboards.',
     solution:
-      'A browser-based studio for creating manga and comics with customizable panels, characters, speech bubbles, SFX, and canvas layer controls.',
+      'An offline-first browser studio built with React, TypeScript, Konva, and IndexedDB — delivering responsive canvas manipulation, multi-chapter persistence, and print-ready exports.',
     features: [
-      'Interactive canvas for customizable panel layouts, bubbles, and text',
-      'Multi-page story management with offline saving (IndexedDB)',
-      'Export polished comic pages ready to publish or share',
+      'Interactive Konva canvas for customizable panel layouts, speech bubbles, SFX, and layer controls',
+      'Offline-first multi-chapter project persistence engineered with Zustand and browser IndexedDB',
+      'Clean high-resolution export pipeline designed for fast editing directly in the browser',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'react-konva', 'Zustand', 'IndexedDB'],
     image: {
       desktop: '/screenshots/manga-studio-desktop.png',
       mobile: null,
-      alt: 'PageForge Manga Studio browser editor with interactive comic page canvas and layer controls',
+      alt: 'PageForge Manga Studio interactive browser canvas with layer and panel controls',
     },
     links: {
       demo: 'https://mangastudio-4rc6.onrender.com',
       github: 'https://github.com/Ifeanyi-design/mangaStudio',
-    },
-    isConcept: false,
-  },
-  {
-    id: 'padeespace',
-    outcomeTitle: 'PadeeSpace — an inclusive education platform for students',
-    tags: ['Product Engineering', 'EdTech', 'Team Project'],
-    role: 'Team Contributor',
-    recognition: 'Top 15 in Africa — AFRETEC Inclusive Education Challenge 2026',
-    category: 'web',
-    problem:
-      'Access to education technology is uneven — students are often left out by tools that were built without their context in mind.',
-    solution:
-      'A student-facing education platform developed with the team for the AFRETEC Inclusive Education Challenge 2026, where the project was selected among the Top 15 teams in Africa.',
-    features: [
-      'Education platform aimed at inclusive access for students',
-      'Selected among the Top 15 teams in Africa in the AFRETEC challenge',
-      'Developed collaboratively as a team — product, design and engineering',
-    ],
-    // TODO(verify): add the real stack once confirmed with the team.
-    stack: ['Product Development', 'Web Platform', 'Team Collaboration'],
-    image: {
-      // TODO: drop a screenshot in public/screenshots/ then set the path here.
-      desktop: null,
-      mobile: null,
-      alt: 'PadeeSpace inclusive education platform interface',
-    },
-    links: { demo: '#', github: '#' },
-    isConcept: false,
-    statusLabel: 'Top 15 in Africa',
-  },
-  {
-    id: 'zara-video',
-    outcomeTitle: 'AI video series where the characters stay the same',
-    tags: ['AI Engineering', 'Creative Pipeline'],
-    role: 'Solo Developer',
-    category: 'ai',
-    problem:
-      'AI-generated video breaks the moment a story needs more than one clip — faces, outfits and style drift, so the final cut looks accidental instead of intentional.',
-    solution:
-      'A repeatable pipeline for a multi-episode Pidgin-language children\u2019s series: script and storyboard first, then generate, stitch, voice and format so the same characters hold across every clip.',
-    features: [
-      'Multi-episode series with the same characters consistent across every clip',
-      'Storyboard-first workflow so each shot generates predictably before stitching',
-      'Finished episodes with voiceover, music and platform-ready aspect ratios',
-    ],
-    stack: ['Google Flow', 'Hailuo / MiniMax', 'ElevenLabs', 'CapCut', 'Storyboarding'],
-    image: {
-      desktop: null, // TODO: add public/screenshots/zara-still.png then set this path
-      mobile: null,
-      alt: 'Stills from the Zara AI video series showing the same characters across multiple clips',
-    },
-    links: { demo: '#', github: '#' }, // TODO: paste the YouTube/series link here
-    isConcept: false,
-    statusLabel: 'Personal Series',
-  },
-  {
-    id: 'gregbuk',
-    outcomeTitle: 'Enterprise web portal for commercial printing & digital ID firm',
-    tags: ['Backend', 'Full-Stack', 'Product Engineering'],
-    role: 'Solo Developer',
-    category: 'web',
-    problem:
-      'Established corporate service firms struggle with outdated web presence that fails to represent multi-division scale, machinery, and digital ID workflows.',
-    solution:
-      'A multi-service corporate portal showcasing digital ID solutions, printing consumables, machinery, and consultation workflows with asynchronous task management.',
-    features: [
-      'Multi-division corporate showcase covering digital ID printing, consumables, and machinery',
-      'Interactive consultation and quote request pipeline with Celery background tasks',
-      'Modern corporate web portal with dark/light mode and PostgreSQL backend',
-    ],
-    stack: ['Python', 'HTML5', 'CSS3', 'Bootstrap', 'Celery', 'PostgreSQL'],
-    image: {
-      desktop: '/screenshots/gregbuk-services.png',
-      mobile: null,
-      alt: 'Gregbuk International Company corporate services and printing machinery portal',
-    },
-    links: {
-      demo: 'https://gregbuk.onrender.com/',
-      github: 'https://github.com/Ifeanyi-design/Gregbuk',
     },
     isConcept: false,
   },
