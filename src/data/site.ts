@@ -31,7 +31,7 @@ export const site: SiteConfig = {
   email: 'ifeanyiagada123@gmail.com',
   // Paste your free Cal.com booking URL here (e.g. 'https://cal.com/ifeanyi-agada/15min')
   // to automatically enable the "Book a 15-min Call" button in the Hero & Contact sections.
-  calUrl: 'https://cal.com/ifeanyi-agada-rl07dm/15min',
+  calUrl: 'https://cal.com/ifeanyi-agada/15min',
   location: 'Remote · UK & EU Hours (UTC+1)',
   socials: [
     { label: 'GitHub', href: 'https://github.com/Ifeanyi-design' },
